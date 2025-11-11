@@ -26,7 +26,11 @@ Este proyecto es una **calculadora binaria** para la línea de comandos que oper
 
 ## 3. Instalación
 
-No se necesita instalación, solo tener Python disponible en el sistema. Puedes verificar tu versión de Python con:
+No se necesita instalación del script, solo tener Python disponible en el sistema.
+
+### Verificar versión de Python
+
+Puedes verificar si ya tienes Python y qué versión es con los siguientes comandos:
 
 ```bash
 # Linux / macOS
@@ -35,6 +39,37 @@ python3 --version
 # Windows
 py --version
 ```
+
+### Cómo instalar Python
+
+Si no tienes Python instalado, puedes descargarlo desde su sitio web oficial:
+
+1.  Ve a [python.org/downloads/](https://www.python.org/downloads/).
+2.  Descarga la última versión estable para tu sistema operativo.
+
+#### Recomendaciones por sistema operativo
+
+-   **Windows**:
+    -   Ejecuta el instalador que descargaste.
+    -   **Importante**: En la primera pantalla del instalador, asegúrate de marcar la casilla **"Add Python to PATH"** o **"Agregar Python al PATH"**. Esto te permitirá ejecutar el script desde cualquier terminal.
+    -   Completa la instalación con la opción "Install Now".
+
+-   **macOS**:
+    -   macOS suele incluir una versión de Python, pero puede ser antigua. Se recomienda instalar una versión más reciente.
+    -   Puedes descargar el instalador oficial desde [python.org](https://www.python.org/downloads/).
+    -   Si usas el gestor de paquetes [Homebrew](https://brew.sh/), puedes instalarlo con el comando: `brew install python3`.
+
+-   **Linux**:
+    -   La mayoría de distribuciones modernas ya incluyen Python 3. Si no es tu caso, usa el gestor de paquetes de tu sistema:
+        -   **Para Debian/Ubuntu**:
+            ```bash
+            sudo apt update
+            sudo apt install python3
+            ```
+        -   **Para Fedora/CentOS**:
+            ```bash
+            sudo dnf install python3
+            ```
 
 ---
 
@@ -46,10 +81,10 @@ El script se ejecuta desde la terminal, pasando los operandos y, opcionalmente, 
 
 ```bash
 # Con signo de operación
-python main.py <operando1> <signo> <operando2>
+python3 calculadora_binaria.py <operando1> <signo> <operando2>
 
 # Sin signo (realiza suma y resta)
-python main.py <operando1> <operando2>
+python3 calculadora_binaria.py <operando1> <operando2>
 ```
 
 -   `operando1`, `operando2`: Números binarios de 1 a 8 bits.
@@ -62,7 +97,7 @@ python main.py <operando1> <operando2>
 #### Suma explícita
 
 ```bash
-python main.py 1011 + 100
+python3 calculadora_binaria.py 1011 + 100
 ```
 
 Salida esperada:
@@ -81,7 +116,7 @@ Salida esperada:
 #### Resta explícita
 
 ```bash
-python main.py 110010 - 111
+python calculadora_binaria.py 110010 - 111
 ```
 
 Salida esperada:
@@ -100,7 +135,7 @@ Salida esperada:
 #### Ejecución sin signo (ambas operaciones)
 
 ```bash
-python main.py 1000 111
+python calculadora_binaria.py 1000 111
 ```
 
 Salida esperada:
@@ -131,12 +166,12 @@ Salida esperada:
 El script valida las entradas antes de realizar cualquier cálculo:
 
 -   **Argumentos insuficientes**: Si no se proporcionan los operandos, muestra un mensaje de uso.
-    -   `Uso incorrecto. La estructura correcta es: python main.py <bits_1> (<+ o ->) <bits_2>`
+    -   `Uso incorrecto. La estructura correcta es: python3 calculadora_binaria.py <bits_1> (<+ o ->) <bits_2>`
 
 -   **Operandos inválidos**: Si los operandos no son binarios o exceden los 8 dígitos, se notifica el error específico.
     -   `El primer bit tiene que ser de 8 digitos o menos de 8 digitos.`
     -   `El primer bit tiene que estar formado por 8 digitos de '0' y '1'.`
-    -   (Mensajes análogos para el segundo bit).
+    -   (Mensajes identicos para el segundo bit).
 
 -   **Resta no válida**: En una resta, si el segundo número es mayor que el primero, la operación no se realiza y se muestra un aviso.
     -   `El segundo bit no puede ser mayor que el primero.`

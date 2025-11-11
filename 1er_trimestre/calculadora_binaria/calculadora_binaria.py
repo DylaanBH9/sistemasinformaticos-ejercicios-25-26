@@ -25,8 +25,8 @@ def comprobar_entrada(b1: str, b2: str):
         return True
 
 def uso_incorrecto():
-    print('Uso uso_incorrecto. La estructura correcta es: python calculadora_binaria.py <bit_1> (<+ o ->) <bit_2>')
-    print('Por ejemplo: python calculadora_binaria.py 1011 + 100')
+    print('Uso uso_incorrecto. La estructura correcta es: python3 calculadora_binaria.py <bit_1> (<+ o ->) <bit_2>')
+    print('Por ejemplo: python3 calculadora_binaria.py 1011 + 100')
 
 def sumar_bits(b1, b2, resultado):
     longitud = len(b1)
@@ -56,26 +56,25 @@ def sumar_bits(b1, b2, resultado):
                 acarreo_actual = 1
     return acarreo_actual
 
-
 def restar_bits(b1_resta, b2_resta, resultado):
     longitud = len(b1_resta)
-    prestamo = 0
+    acarreo = 0
     for bit in range(longitud - 1, -1, -1):
         bit1_num = int(b1_resta[bit])
         bit2_num = int(b2_resta[bit])
-        diferencia = bit1_num - bit2_num - prestamo
+        diferencia = bit1_num - bit2_num - acarreo
         if diferencia == 1:
             resultado.insert(0, "1")
-            prestamo = 0
+            acarreo = 0
         elif diferencia == 0:
             resultado.insert(0, "0")
-            prestamo = 0
+            acarreo = 0
         elif diferencia == -1:
             resultado.insert(0, "1")
-            prestamo = 1
+            acarreo = 1
         elif diferencia == -2:
             resultado.insert(0, "0")
-            prestamo = 1
+            acarreo = 1
 
 def mostrar_resultado_suma(b1: str, b2: str):
     resultado_suma = []
@@ -134,6 +133,5 @@ if __name__ == "__main__":
             if ok:
                 mostrar_resultado_suma(b1, b2)
                 mostrar_resultado_resta(b1, b2)
-
     else:
         uso_incorrecto()
